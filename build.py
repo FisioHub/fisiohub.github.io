@@ -37,6 +37,7 @@ Usage:
   python3 build.py
 """
 
+import json
 import os
 from types import SimpleNamespace
 
@@ -62,6 +63,7 @@ SITE_CONFIG = {
     # Where every "Prenota appuntamento" button points. For now it is the
     # contact page; replace with the online booking URL once it is live.
     "booking_url": "contatti.html",
+    "instagram_url": "https://www.instagram.com/fisiohub_lugano/",
     # {hl} is replaced with the page language (UI["map_hl"]).
     "map_embed_url": (
         "https://maps.google.com/maps?width=650&amp;height=450&amp;hl={hl}"
@@ -997,14 +999,80 @@ def build_contatti() -> str:
     </section>"""
 
 
+INSTA_ICON_VIDEO = (
+    '<svg class="insta-type-icon" viewBox="0 0 24 24" aria-hidden="true"'
+    ' focusable="false"><path fill="currentColor" d="M4.5 5A2.5 2.5 0 0 0 2'
+    " 7.5v9A2.5 2.5 0 0 0 4.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-2.1l4.48 2.69A1 1 0"
+    " 0 0 22 16.23V7.77a1 1 0 0 0-1.52-.86L16 9.6V7.5A2.5 2.5 0 0 0 13.5"
+    ' 5h-9Z"/></svg>'
+)
+
+INSTA_ICON_CAROUSEL = (
+    '<svg class="insta-type-icon" viewBox="0 0 24 24" aria-hidden="true"'
+    ' focusable="false"><path fill="currentColor" d="M4.5 3A2.5 2.5 0 0 0 2'
+    " 5.5v10A2.5 2.5 0 0 0 4.5 18h10a2.5 2.5 0 0 0 2.5-2.5v-10A2.5 2.5 0 0 0"
+    " 14.5 3h-10ZM19 7.5V16a3.5 3.5 0 0 1-3.5 3.5H7a1 1 0 1 0 0 2h8.5A5.5 5.5"
+    ' 0 0 0 21 16V7.5a1 1 0 1 0-2 0Z"/></svg>'
+)
+
+
+def load_insta_feed() -> dict:
+  path = os.path.join(BASE_DIR, "content", "insta_posts.json")
+  with open(path, encoding="utf-8") as f:
+    return json.load(f)
+
+
 def build_insta() -> str:
   ui = L.UI
-  return f"""{page_hero(ui['social_hero_title'], ui['social_hero_lead'])}
+  feed = load_insta_feed()
+  profile_url = feed.get("profile_url") or SITE_CONFIG["instagram_url"]
+  initial_count = int(feed.get("initial_count", 32))
+  page_size = int(feed.get("page_size", 12))
+  posts = feed.get("posts", [])
+
+  cards = []
+  for idx, p in enumerate(posts):
+    ptype = p.get("type", "image")
+    badge = (
+        INSTA_ICON_VIDEO if ptype == "video"
+        else INSTA_ICON_CAROUSEL if ptype == "carousel"
+        else ""
+    )
+    alt = (p.get("alt") or ui["social_post_alt"]).replace('"', "&quot;")
+    hidden_attr = ' hidden data-insta-hidden' if idx >= initial_count else ""
+    cards.append(
+        f'          <a class="insta-card" href="{p["url"]}" target="_blank"'
+        f' rel="noopener"{hidden_attr}>'
+        f'<img src="{asset(p["image"])}" alt="{alt}" loading="lazy">'
+        f"{badge}</a>"
+    )
+
+  load_more_html = (
+      f'<button type="button" class="btn btn-rose insta-load-more"'
+      f' data-insta-load-more data-step="{page_size}">'
+      f'+ {ui["social_load_more"]}</button>'
+      if len(posts) > initial_count else ""
+  )
+  follow_hero = btn(
+      profile_url, ui["social_follow_btn"], "outline-light",
+      ' target="_blank" rel="noopener"',
+  )
+  follow_bottom = btn(
+      profile_url, ui["social_follow_btn"], "navy",
+      ' target="_blank" rel="noopener"',
+  )
+
+  return f"""{page_hero(ui['social_hero_title'], ui['social_hero_lead'], follow_hero)}
 
     <section class="band band-white">
       <div class="container">
-        <script src="https://elfsightcdn.com/platform.js" async></script>
-        <div class="elfsight-app-fbefbcda-4027-463d-99c1-13c3c4f3b81c" data-elfsight-app-lazy></div>
+        <div class="insta-grid" data-insta-grid>
+{chr(10).join(cards)}
+        </div>
+        <div class="insta-actions">
+          {load_more_html}
+          {follow_bottom}
+        </div>
       </div>
     </section>"""
 

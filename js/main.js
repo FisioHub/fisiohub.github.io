@@ -176,4 +176,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (Math.abs(dx) > 40) move(dx > 0 ? -1 : 1);
     }, { passive: true });
   }
+
+  // Self-hosted Instagram grid "Load more" pagination
+  const instaLoadBtn = document.querySelector("[data-insta-load-more]");
+  const instaGrid = document.querySelector("[data-insta-grid]");
+  if (instaLoadBtn && instaGrid) {
+    const step = parseInt(instaLoadBtn.dataset.step || "12", 10);
+    instaLoadBtn.addEventListener("click", () => {
+      const hidden = Array.from(instaGrid.querySelectorAll("[data-insta-hidden][hidden]"));
+      hidden.slice(0, step).forEach((card) => card.removeAttribute("hidden"));
+      if (hidden.length <= step) instaLoadBtn.hidden = true;
+    });
+  }
 });

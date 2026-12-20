@@ -191,6 +191,9 @@ UI = {
         "Follow us on Instagram for a glimpse of life in the studio and tips for"
         " your rehabilitation."
     ),
+    "social_follow_btn": "Follow us on Instagram",
+    "social_load_more": "Load more",
+    "social_post_alt": "FisioHub Lugano Instagram post",
 
     # --- Privacy page --------------------------------------------------------
     "privacy_hero_title": "Privacy Policy",

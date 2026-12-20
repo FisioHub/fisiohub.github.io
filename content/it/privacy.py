@@ -82,28 +82,27 @@ PRIVACY_SECTIONS = [
     },
     {
         "id": "terze-parti",
-        "title": "Contenuti incorporati di terze parti",
+        "title": "Contenuti incorporati e link esterni",
         "paragraphs": [
             (
-                "Alcune pagine integrano componenti esterni per mostrare la"
-                " mappa dello studio e il feed Instagram. Caricando tali"
-                " pagine, il browser si collega direttamente ai server dei"
-                " rispettivi fornitori trasmettendo dati tecnici (come"
-                " l’indirizzo IP e le informazioni del browser):"
-            ),
-        ],
-        "bullets": [
-            (
-                "<strong>Google Maps</strong> (Google Ireland Limited / Google"
-                " LLC, USA) nelle pagine Home e Contatti, per visualizzare la"
-                " mappa interattiva di Via Carlo Maderno 26 a Lugano."
+                "Le pagine Home e Contatti integrano una mappa interattiva"
+                " <strong>Google Maps</strong> (Google Ireland Limited / Google"
+                " LLC, USA) per mostrare la posizione dello studio in Via Carlo"
+                " Maderno 26 a Lugano. Caricando tali pagine, il browser si"
+                " collega ai server di Google trasmettendo dati tecnici (come"
+                " l’indirizzo IP e le informazioni del browser)."
             ),
             (
-                "<strong>Elfsight / Instagram Feed</strong> (Elfsight, LLC e"
-                " Meta Platforms) esclusivamente nella pagina Social, per"
-                " mostrare i contenuti pubblici del nostro profilo Instagram."
+                "La pagina Social mostra invece anteprime fotografiche"
+                " ospitate direttamente sui nostri server: durante la"
+                " consultazione della pagina non viene effettuata alcuna"
+                " connessione automatica verso Instagram o servizi terzi. Il"
+                " collegamento a <strong>Instagram</strong> (Meta Platforms"
+                " Ireland Limited) avviene solo se scegli di cliccare su un"
+                " singolo post o sul pulsante del profilo."
             ),
         ],
+        "bullets": [],
     },
     {
         "id": "comunicazioni",

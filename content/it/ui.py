@@ -192,6 +192,9 @@ UI = {
         "Seguici su Instagram per sbirciare la vita in studio e trovare"
         " consigli per la tua riabilitazione."
     ),
+    "social_follow_btn": "Seguici su Instagram",
+    "social_load_more": "Carica di più",
+    "social_post_alt": "Post Instagram di FisioHub Lugano",
 
     # --- Privacy page --------------------------------------------------------
     "privacy_hero_title": "Informativa sulla privacy",

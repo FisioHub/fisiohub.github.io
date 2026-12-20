@@ -13,9 +13,14 @@ Built with zero-dependency **HTML5 + Vanilla CSS + Vanilla JS** and a Python sta
 ```text
 .
 ├── CNAME                 # Custom domain for GitHub Pages (fisiohub.ch)
+├── .nojekyll             # Serves static files directly on GitHub Pages (skips Jekyll)
 ├── build.py              # Generator: config, photo maps, templates, redirects
+├── sync_instagram.py     # Syncs Instagram posts via Meta Graph API (used by GitHub Action)
 ├── check_parity.py       # Verifies content/en/<mod>.py matches content/it/<mod>.py
+├── .github/workflows/
+│   └── sync-instagram.yml # Daily scheduled sync of new Instagram posts
 ├── content/
+│   ├── insta_posts.json  # Self-hosted Instagram feed manifest
 │   ├── it/               # Italian text (source of truth)
 │   └── en/               # English translation (must mirror content/it/)
 │       ├── ui.py         #   Navigation, buttons, headings, banners, page titles

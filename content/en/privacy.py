@@ -79,28 +79,26 @@ PRIVACY_SECTIONS = [
     },
     {
         "id": "terze-parti",
-        "title": "Embedded third-party content",
+        "title": "Embedded content and external links",
         "paragraphs": [
             (
-                "Certain pages embed external components to display our studio"
-                " map and Instagram feed. When you open those pages, your"
-                " browser connects directly to the servers of the respective"
-                " providers, transmitting technical data (such as your IP"
-                " address and browser details):"
-            ),
-        ],
-        "bullets": [
-            (
-                "<strong>Google Maps</strong> (Google Ireland Limited / Google"
-                " LLC, USA) on the Home and Contact pages, used to display the"
-                " interactive map for Via Carlo Maderno 26 in Lugano."
+                "The Home and Contact pages embed an interactive <strong>Google"
+                " Maps</strong> frame (Google Ireland Limited / Google LLC,"
+                " USA) to display our studio location at Via Carlo Maderno 26"
+                " in Lugano. When you load those pages, your browser connects"
+                " to Google’s servers and transmits standard technical data"
+                " (such as your IP address and browser details)."
             ),
             (
-                "<strong>Elfsight / Instagram Feed</strong> (Elfsight, LLC and"
-                " Meta Platforms) exclusively on the Social page, used to"
-                " display public posts from our Instagram profile."
+                "By contrast, the Social page displays image previews hosted"
+                " directly on our own site: browsing that page makes no"
+                " automatic requests to Instagram or third-party widgets. A"
+                " connection to <strong>Instagram</strong> (Meta Platforms"
+                " Ireland Limited) only occurs if you choose to click a post or"
+                " our profile link."
             ),
         ],
+        "bullets": [],
     },
     {
         "id": "comunicazioni",

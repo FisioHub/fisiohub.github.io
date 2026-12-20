@@ -747,6 +747,8 @@ body.is-scrolled .nav-list li::before { color: var(--color-rose); }
   border: 1px solid transparent;
   border-radius: 999px;
   margin-top: 0.5rem;
+  cursor: pointer;
+  line-height: inherit;
 }
 
 .btn-rose { background: var(--color-rose); color: var(--color-navy); }
@@ -875,6 +877,10 @@ body.theme-privacy .page-hero {
   font-size: 1.11111rem;
   line-height: 1.45;
   margin: 0;
+}
+
+.page-hero .btn {
+  margin-top: 1.4rem;
 }
 
 body.theme-team .page-hero .accent-arrow { color: var(--color-navy); }
@@ -1254,6 +1260,63 @@ body.theme-trattiamo .detail-side h3 { color: var(--color-orange-bg); }
 .map-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* --------------------------------------------------------------------------
+   15b. Self-hosted Instagram feed grid (insta.html)
+   -------------------------------------------------------------------------- */
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.insta-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(26, 66, 138, 0.06);
+}
+
+.insta-card[hidden],
+.insta-load-more[hidden] {
+  display: none;
+}
+
+.insta-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.insta-card:hover img {
+  transform: scale(1.03);
+}
+
+.insta-type-icon {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--color-white);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.insta-actions {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.insta-actions .btn {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
    16. Footer & floating WhatsApp
    -------------------------------------------------------------------------- */
 .site-footer {
@@ -1343,6 +1406,7 @@ body.theme-servizi .footer-cta .btn-navy:hover { background: var(--color-white);
   .tile-grid { grid-template-columns: repeat(2, 1fr); }
   .tool-grid { grid-template-columns: repeat(2, 1fr); }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .pillar-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem var(--grid-gutter); }
   .gloss-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1414,6 +1478,7 @@ body.theme-servizi .footer-cta .btn-navy:hover { background: var(--color-white);
   .bio { grid-template-columns: 1fr; }
   .bio-photo { position: static; max-width: 22rem; }
   .bio-list { gap: 3.5rem; }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
   .footer-grid { grid-template-columns: 1fr; gap: 1rem; }
   .footer-cta { justify-content: flex-start; padding-right: 0; }
