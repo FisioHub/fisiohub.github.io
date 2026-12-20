@@ -13,6 +13,7 @@ shared layout and the content files in content/<lang>/:
   team.html             Biografie, sigle spiegate, formazione e sport
   insta.html            Feed Instagram
   contatti.html         Mappa, contatti, fisioterapia a domicilio
+  privacy.html          Informativa sulla privacy (nLPD)
 
 Italian pages are written to the site root, English pages to en/ with the
 same file names. The IT / EN switch in the header links each page to its
@@ -26,6 +27,7 @@ counterpart in the other language.
     conditions.py       Conditions we treat
     tools.py            Equipment
     team.py             Bios, credentials glossary, team banner
+    privacy.py          Privacy policy sections (Swiss nLPD)
 
 Old URLs from the previous version of the site (terapie.html, dove.html, the
 individual team pages and project/*.html) are regenerated as small redirect
@@ -168,7 +170,7 @@ REDIRECTS = {
 #    is being rendered, L holds the current language's content and ROOT the
 #    relative path back to the site root ("" for Italian, "../" for English).
 # ==============================================================================
-CONTENT_MODULES = ("ui", "hub", "services", "conditions", "tools", "team")
+CONTENT_MODULES = ("ui", "hub", "services", "conditions", "tools", "team", "privacy")
 
 L = SimpleNamespace()
 ROOT = ""
@@ -536,7 +538,8 @@ def render_page(
       <div class="footer-col">
         <p>
           <a href="{tel_url()}">{c['phone_display']}</a><br>
-          <a href="mailto:{c['email']}">{c['email']}</a>
+          <a href="mailto:{c['email']}">{c['email']}</a><br>
+          <a class="footer-legal" href="privacy.html">{ui['footer_privacy']}</a>
         </p>
       </div>
       <div class="footer-col footer-cta">
@@ -1006,6 +1009,32 @@ def build_insta() -> str:
     </section>"""
 
 
+def build_privacy() -> str:
+  ui = L.UI
+  blocks = []
+  for i, s in enumerate(L.PRIVACY_SECTIONS, 1):
+    bullets_html = f"\n            {bullet_list(s['bullets'])}" if s["bullets"] else ""
+    blocks.append(f"""        <article class="detail detail--two" id="{s['id']}">
+          <div class="detail-head">
+            <span class="card-num">{i:02d}</span>
+            <h2>{s['title']}</h2>
+          </div>
+          <div class="detail-body">
+{paragraphs(s['paragraphs'])}{bullets_html}
+          </div>
+        </article>""")
+  return f"""{page_hero(ui['privacy_hero_title'], ui['privacy_hero_lead'])}
+
+    <section class="band band-white">
+      <div class="container">
+        <div class="detail-list">
+{chr(10).join(blocks)}
+        </div>
+        <p class="privacy-updated">{ui['privacy_updated']}</p>
+      </div>
+    </section>"""
+
+
 # page file -> (body class, header logo, builder)
 PAGES = {
     "index.html": ("theme-home", "FisioHub_blu.svg", build_home),
@@ -1016,6 +1045,7 @@ PAGES = {
     "team.html": ("theme-team", "FisioHub_BLuw.svg", build_team),
     "insta.html": ("theme-insta", "FisioHub.svg", build_insta),
     "contatti.html": ("theme-contatti", "FisioHub.svg", build_contatti),
+    "privacy.html": ("theme-privacy", "FisioHub.svg", build_privacy),
 }
 
 

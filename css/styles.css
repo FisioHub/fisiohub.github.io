@@ -124,6 +124,10 @@ body.theme-contatti {
   --hero-color: var(--color-navy);
 }
 
+body.theme-privacy {
+  --hero-color: var(--color-navy-deep);
+}
+
 /* --------------------------------------------------------------------------
    3. Base Reset & Typography
    -------------------------------------------------------------------------- */
@@ -857,6 +861,10 @@ body.is-scrolled .nav-list li::before { color: var(--color-rose); }
   background: var(--hero-color) var(--hero-image) center / cover no-repeat;
 }
 
+body.theme-privacy .page-hero {
+  min-height: 44vh;
+}
+
 .page-hero .section-title {
   font-size: 3rem;
   margin-bottom: 1rem;
@@ -1139,6 +1147,12 @@ body.theme-team .page-hero .accent-arrow { color: var(--color-navy); }
 .detail-head h2 { font-size: 1.66667rem; line-height: 1.2; text-transform: uppercase; margin: 0; }
 .detail-head .card-num { color: var(--color-rose); opacity: 1; }
 .detail-body p:last-child { margin-bottom: 0; }
+.detail-body a { text-decoration: underline; text-underline-offset: 3px; }
+.detail-body .arrow-list { margin-top: 0.5rem; }
+.detail-body .arrow-list li { margin-bottom: 0.65rem; font-size: 0.88889rem; line-height: 1.45; }
+.detail-body .arrow-list li:last-child { margin-bottom: 0; }
+.detail--two { grid-template-columns: 1fr 2fr; }
+.privacy-updated { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(26, 66, 138, 0.15); font-size: 0.77778rem; opacity: 0.75; margin-bottom: 0; }
 .detail-side h3 { font-size: 0.77778rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-rose); margin-bottom: 0.6rem; }
 .detail-side .btn { margin-top: 1rem; }
 
@@ -1260,6 +1274,7 @@ body.theme-trattiamo .detail-side h3 { color: var(--color-orange-bg); }
 
 .footer-col p { margin: 0; font-size: 1rem; line-height: 1.444rem; color: var(--color-navy); }
 .footer-brand { color: var(--color-rose); }
+.footer-legal { font-size: 0.83333rem; opacity: 0.78; }
 .footer-col a:hover { opacity: 0.7; }
 .footer-cta { display: flex; justify-content: flex-end; padding-right: 4.5rem; }
 .footer-cta .btn { margin: 0; }

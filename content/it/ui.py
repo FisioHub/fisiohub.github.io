@@ -35,6 +35,7 @@ UI = {
     "mail_subject": "Prenotazione",
     "book": "Prenota appuntamento",
     "book_short": "Prenota",
+    "footer_privacy": "Informativa privacy",
     "phone_label": "Telefono",
     "map_title": "Mappa FisioHub Lugano",
     "tools_title": "Cosa offre il nostro studio",
@@ -192,6 +193,14 @@ UI = {
         " consigli per la tua riabilitazione."
     ),
 
+    # --- Privacy page --------------------------------------------------------
+    "privacy_hero_title": "Informativa sulla privacy",
+    "privacy_hero_lead": (
+        "Come trattiamo i dati personali su questo sito, in conformità con la"
+        " Legge federale svizzera sulla protezione dei dati (nLPD)."
+    ),
+    "privacy_updated": "Ultimo aggiornamento: dicembre 2026.",
+
     # --- Page <title> and meta description (keyed by page file) --------------
     "pages": {
         "index.html": (
@@ -228,6 +237,11 @@ UI = {
             "Contatti",
             "Contatti e indirizzo di FisioHub SA, Via Carlo Maderno 26, 6900"
             " Lugano. WhatsApp, telefono ed email.",
+        ),
+        "privacy.html": (
+            "Privacy",
+            "Informativa sulla privacy e protezione dei dati personali (nLPD)"
+            " di FisioHub SA, Lugano.",
         ),
     },
 }

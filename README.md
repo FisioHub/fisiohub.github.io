@@ -23,7 +23,8 @@ Built with zero-dependency **HTML5 + Vanilla CSS + Vanilla JS** and a Python sta
 │       ├── services.py   #   Services
 │       ├── conditions.py #   Conditions treated
 │       ├── tools.py      #   Equipment
-│       └── team.py       #   Team bios, credentials glossary, team banner
+│       ├── team.py       #   Team bios, credentials glossary, team banner
+│       └── privacy.py    #   Privacy policy sections (Swiss nLPD)
 ├── css/styles.css        # Global styles
 ├── js/main.js            # Mobile menu, IT/EN language switch, sticky header
 ├── assets/               # Images, logos, fonts, video
@@ -34,7 +35,8 @@ Built with zero-dependency **HTML5 + Vanilla CSS + Vanilla JS** and a Python sta
 ├── team.html
 ├── insta.html
 ├── contatti.html
-├── en/                   # Generated English mirror of the 7 pages above
+├── privacy.html
+├── en/                   # Generated English mirror of the 8 pages above
 └── terapie.html, dove.html, <team>.html, project/*.html
                           # Generated redirect pages for legacy URLs
 ```
@@ -56,7 +58,7 @@ Built with zero-dependency **HTML5 + Vanilla CSS + Vanilla JS** and a Python sta
    - `STUDIO_PHOTOS`, `TOOL_PHOTOS`, `SERVICE_PHOTOS`: asset paths for studio, equipment, and service imagery.
    - `REDIRECTS`: legacy URL → target URL redirect map.
 2. **Page text** — update the matching entry in **both** `content/it/<module>.py` and `content/en/<module>.py`.
-3. **Check translation parity** after editing any content module (`ui`, `hub`, `services`, `conditions`, `tools`, `team`):
+3. **Check translation parity** after editing any content module (`ui`, `hub`, `services`, `conditions`, `tools`, `team`, `privacy`):
    ```bash
    python3 check_parity.py <module>
    ```
